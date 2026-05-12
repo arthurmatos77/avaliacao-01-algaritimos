@@ -1,0 +1,88 @@
+ algoritmo "funcionarios" 
+
+ var
+    funcionarios: vetor[1..10,1..4] de caractere
+    i, total,opcao: inteiro 
+    
+    busca: caractere
+
+    inicio
+
+    total <- 0
+
+
+    escreval("1 - Cadastrar")
+    escreval("2 - Pesquisar")
+    escreval("3 - Listar")
+    escreval("4 - Sair")
+    escreval("Opcao: ")
+    leia(opcao) 
+    
+    escolha opcao 
+
+       caso 1
+         
+        se total < 10 entao 
+
+           total <- total + 1 
+
+           escreval("Nome: ")
+           leia(funcionarios[total,1])
+
+           escreval("Cargo: ")
+           leia(funcionarios[total,2]) 
+          
+          escreval("Salario: ")
+          leia(funcionarios[total,3])
+
+          escreval("Data admissao: ")
+          leia(funcionarios[total,4])
+
+        senao
+
+          escreval("Limete antingido")  
+
+       fimse
+
+       caso 2
+
+          escreval("Nome para pesquisa: ")
+          leia(busca)
+
+          para i de 1 ate total faca 
+
+             se funcionarios[i,1] = busca entao
+
+             escreval("Nome:", funcionarios[i,1])
+             escreval("Cargo:",funcionarios[i,2])
+
+        fimse
+
+      fimpara
+
+      caso 3 
+
+         se total = 0 entao
+
+            escreval("Nenhum funcionario cadastrado")
+
+       senao 
+          
+          para i de 1 ate total faca
+
+          escreval("---------------")
+          escreval("Nome: ", funcionarios[i,1])
+          escreval("Cargo: ",funcionarios[i,2])
+          escreval("Salario: ",funcionarios[i,3] )
+          escreval("Data: ",funcionarios[i,4])
+        fimpara
+
+      fimse
+
+      caso 4 
+
+        escreval ("Programa encerrado")
+
+  fimescolha 
+
+  e opcao = 4
